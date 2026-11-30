@@ -9,6 +9,7 @@ import { Container } from '@/components/layout/container';
 import { Section } from '@/components/layout/section';
 import { AnimatedReveal } from '@/components/primitives/animated-reveal';
 import { Heading } from '@/components/primitives/heading';
+import { Icon } from '@/components/primitives/icons/icon';
 import { LinkButton } from '@/components/primitives/link-button';
 import { parsePacificDate } from '@/lib/datetime';
 import { slugId } from '@/lib/slug';
@@ -226,12 +227,20 @@ export function EventsPreview({
                     })}
                   </div>
 
-                  {/* Live Music Timing Banner */}
-                  <div className="mt-5 pt-4 border-t border-border flex items-center gap-3 bg-brand-primary-subtle/30 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                    <span className="text-xl">🎸</span>
-                    <div className="text-caption">
-                      <strong className="block text-ink font-semibold">Live Music Schedule:</strong>
-                      <span className="text-ink-muted">Friday &amp; Saturday nights, 6:00 PM &ndash; 9:00 PM</span>
+                  {/* Weekly Schedule Timing Banner */}
+                  <div className="mt-5 pt-4 border-t border-border flex items-start gap-3 bg-brand-primary-subtle/30 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                    <span className="text-brand-primary shrink-0 mt-0.5">
+                      <Icon name="music" size={20} />
+                    </span>
+                    <div className="text-caption flex flex-col gap-1">
+                      <div>
+                        <strong className="text-ink font-semibold">Line Dancing:</strong>{' '}
+                        <span className="text-ink-muted">Every Wednesday Evening (Outdoor Patio)</span>
+                      </div>
+                      <div>
+                        <strong className="text-ink font-semibold">Live Music:</strong>{' '}
+                        <span className="text-ink-muted">Friday &amp; Saturday nights, 6:00 PM &ndash; 9:00 PM</span>
+                      </div>
                     </div>
                   </div>
                 </div>

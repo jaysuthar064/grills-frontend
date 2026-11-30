@@ -7,7 +7,7 @@ import { JsonLd } from '@/components/seo/json-ld';
 import { getHome } from '@/lib/api';
 import { homeJsonLd } from '@/lib/json-ld';
 import { getWpUploadUrl, normalizeMediaUrl } from '@/lib/media';
-import { SCHEDULED_BANDS } from '@/lib/band-schedule';
+import { isExcludedLegacyEvent, SCHEDULED_BANDS } from '@/lib/band-schedule';
 import { buildMetadata } from '@/lib/seo';
 import type { EventsPreviewBlock, InstagramFeedBlock, PageBlock } from '@/types/api';
 
@@ -193,10 +193,7 @@ export default async function HomePage(): Promise<ReactNode> {
             href: '/events',
             isExternal: false,
           },
-          events: SCHEDULED_BANDS.filter((evt) => {
-            const text = `${evt.title} ${evt.performerName || ''} ${evt.summary} ${evt.slug}`.toLowerCase();
-            return !text.includes('line dance') && !text.includes('linedance');
-          }),
+          events: SCHEDULED_BANDS.filter((evt) => !isExcludedLegacyEvent(evt)),
         };
         return eventsBlock;
       }

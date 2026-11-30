@@ -8,6 +8,9 @@ import { Heading } from '@/components/primitives/heading';
 import { Text } from '@/components/primitives/text';
 import { VisuallyHidden } from '@/components/primitives/visually-hidden';
 import {
+  EVENTS_CATERING_LABEL,
+  EVENTS_CATERING_PHONE_DISPLAY,
+  EVENTS_CATERING_PHONE_HREF,
   OFFICIAL_DIRECTIONS_URL,
   OFFICIAL_EMAIL,
   OFFICIAL_PHONE_DISPLAY,
@@ -131,6 +134,17 @@ export function SiteFooter({ global }: SiteFooterProps): ReactNode {
             >
               {phoneDisplay}
             </a>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-body text-body-sm text-ink-inverse-muted">
+              <a
+                href={EVENTS_CATERING_PHONE_HREF}
+                className="hover:text-ink-inverse transition-colors font-semibold text-ink-inverse/90"
+              >
+                {EVENTS_CATERING_PHONE_DISPLAY}
+              </a>
+              <span className="text-[11px] uppercase tracking-wider text-amber-300/90 font-semibold">
+                ({EVENTS_CATERING_LABEL})
+              </span>
+            </div>
             <a
               href={`mailto:${email}`}
               className="font-body text-body-sm text-ink-inverse-muted hover:text-ink-inverse transition-colors"

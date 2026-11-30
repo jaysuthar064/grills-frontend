@@ -1,6 +1,8 @@
 import 'server-only';
 
 import {
+  EVENTS_CATERING_PHONE_DISPLAY,
+  EVENTS_CATERING_PHONE_HREF,
   OFFICIAL_DIRECTIONS_URL,
   OFFICIAL_EMAIL,
   OFFICIAL_PHONE_DISPLAY,
@@ -241,8 +243,8 @@ export async function getCatering(): Promise<CateringResponse> {
             isExternal: false,
           },
           secondaryCta: {
-            label: `Call ${OFFICIAL_PHONE_DISPLAY}`,
-            href: OFFICIAL_PHONE_HREF,
+            label: `Call Catering: ${EVENTS_CATERING_PHONE_DISPLAY}`,
+            href: EVENTS_CATERING_PHONE_HREF,
             isExternal: true,
           },
           videoUrl: '/media/hero-broll.mp4',

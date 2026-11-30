@@ -1,26 +1,32 @@
 /**
- * Authoritative public contact, booking, and directions constants for
- * Grill on the Green. Used across UI components, server actions, and API
- * payload normalisation so legacy WordPress CMS values cannot leak stale
- * phone numbers, emails, or map links onto the live site.
+ * Authoritative public contact, booking, events/catering, and directions
+ * constants for Grill on the Green.
+ *
+ * - Primary Restaurant Phone: 805-842-2947 (takeout, reservations, general)
+ * - Events / Catering / Scheduling Phone: (805) 750-2042 (band scheduling, private events, catering)
+ * - Public Contact & Booking Email: Mleonard@lee-re.com
  */
 
-export const OFFICIAL_PHONE_DISPLAY = '(805) 750-2042';
-export const OFFICIAL_PHONE_HREF = 'tel:+18057502042';
+export const OFFICIAL_PHONE_DISPLAY = '805-842-2947';
+export const OFFICIAL_PHONE_HREF = 'tel:+18058422947';
+export const EVENTS_CATERING_PHONE_DISPLAY = '(805) 750-2042';
+export const EVENTS_CATERING_PHONE_HREF = 'tel:+18057502042';
+export const EVENTS_CATERING_LABEL = 'Events / Catering';
 export const OFFICIAL_EMAIL = 'Mleonard@lee-re.com';
 export const COORDINATOR_NAME = 'Mark Leonard';
 export const COORDINATOR_ROLE = 'Management & Live Music Booking';
 export const OFFICIAL_DIRECTIONS_URL =
   'https://www.google.com/maps/dir/?api=1&destination=Grill+on+the+Green,+5031+Alamo+St,+Simi+Valley,+CA+93063';
 
-export function buildBookingMailtoHref(subject = 'Live Music Booking Inquiry - Grill on the Green'): string {
-  return `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject).replace(/%20/g, '%20')}`;
+export function buildBookingMailtoHref(
+  subject = 'Live Music Booking Inquiry - Grill on the Green',
+): string {
+  return `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}`;
 }
 
 function sanitizeContactString(value: string): string {
   let out = value;
   out = out.replace(/tel:(?:\+?1)?8058422947/gi, OFFICIAL_PHONE_HREF);
-  out = out.replace(/(?:\+?1[\s.-]?)?\(?805\)?[\s.-]?842[\s.-]?2947/g, OFFICIAL_PHONE_DISPLAY);
   out = out.replace(/bbq101catering@yahoo\.com/gi, OFFICIAL_EMAIL);
   out = out.replace(/hello@grillonthegreen\.test/gi, OFFICIAL_EMAIL);
   out = out.replace(/https?:\/\/maps\.google\.com\/\?cid=0+/gi, OFFICIAL_DIRECTIONS_URL);
@@ -28,8 +34,8 @@ function sanitizeContactString(value: string): string {
 }
 
 /**
- * Recursively replaces stale phone numbers, email addresses, and placeholder
- * Google Maps CID links anywhere inside a fetched CMS payload.
+ * Recursively replaces stale email addresses and placeholder Google Maps CID
+ * links anywhere inside a fetched CMS payload.
  */
 export function sanitizeContactPayload<T>(input: T): T {
   if (typeof input === 'string') {

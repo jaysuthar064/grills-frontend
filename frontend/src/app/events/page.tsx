@@ -8,22 +8,29 @@ import { RecurringProgrammeCard } from '@/components/blocks/recurring-programme-
 import { MonthCalendar } from '@/components/events/month-calendar';
 import { Container } from '@/components/layout/container';
 import { PageShell } from '@/components/layout/page-shell';
+import { Section } from '@/components/layout/section';
 import { AnimatedReveal } from '@/components/primitives/animated-reveal';
 import { Heading } from '@/components/primitives/heading';
 import { Icon } from '@/components/primitives/icons/icon';
 import { LinkButton } from '@/components/primitives/link-button';
+import { Text } from '@/components/primitives/text';
 import { JsonLd } from '@/components/seo/json-ld';
 import { getEvents } from '@/lib/api';
-import { getBandProfileForEvent, SCHEDULED_BANDS } from '@/lib/band-schedule';
+import {
+  getBandProfileForEvent,
+  isExcludedLegacyEvent,
+  SCHEDULED_BANDS,
+} from '@/lib/band-schedule';
 import { eventsJsonLd } from '@/lib/json-ld';
 import { getWpUploadUrl } from '@/lib/media';
 import { buildMetadata } from '@/lib/seo';
 import {
   buildBookingMailtoHref,
   COORDINATOR_NAME,
+  EVENTS_CATERING_LABEL,
+  EVENTS_CATERING_PHONE_DISPLAY,
+  EVENTS_CATERING_PHONE_HREF,
   OFFICIAL_EMAIL,
-  OFFICIAL_PHONE_DISPLAY,
-  OFFICIAL_PHONE_HREF,
 } from '@/lib/site-contact';
 import type { EventItem } from '@/types/api';
 
@@ -38,29 +45,18 @@ export default async function EventsPage(): Promise<ReactNode> {
   const events = await getEvents();
   const { _global, title, recurring, upcoming, emptyMessage, blocks } = events;
 
-  // Explicit filter to guarantee no Line Dancing or Thursday night dancing events appear on the website
-  const isLineDancingOrThursdayDance = (evt: EventItem) => {
-    const text = `${evt.title} ${evt.performerName || ''} ${evt.summary} ${evt.slug}`.toLowerCase();
-    return (
-      text.includes('line dance') ||
-      text.includes('line-dance') ||
-      text.includes('linedance') ||
-      (text.includes('thursday') && text.includes('dance'))
-    );
-  };
-
-  // Merge CMS events with full live band calendar schedule, attaching authentic band photography
+  // Merge CMS events with full live band + Wednesday line dancing calendar schedule
   const allEventsMap = new Map<string, EventItem>();
   upcoming
-    .filter((evt) => !isLineDancingOrThursdayDance(evt))
+    .filter((evt) => !isExcludedLegacyEvent(evt))
     .forEach((evt) => {
       allEventsMap.set(evt.slug, {
         ...evt,
         image: evt.image || getBandProfileForEvent(evt).image,
       });
     });
-  // Client band schedule is authoritative with attached authentic band photos
-  SCHEDULED_BANDS.filter((band) => !isLineDancingOrThursdayDance(band)).forEach((band) => {
+  // Client schedule is authoritative with attached authentic band photos
+  SCHEDULED_BANDS.filter((band) => !isExcludedLegacyEvent(band)).forEach((band) => {
     allEventsMap.set(band.slug, band);
   });
 
@@ -68,14 +64,9 @@ export default async function EventsPage(): Promise<ReactNode> {
     (a, b) => new Date(a.startDateTime).getTime() - new Date(b.startDateTime).getTime(),
   );
 
-  // Sanitize standing recurring programme to strictly exclude any Thursday or Line Dancing references
+  // Exclude retired Thursday recurring entries while preserving Friday/Saturday live music
   const cleanRecurring =
-    recurring &&
-    !recurring.days.includes('thursday') &&
-    !recurring.heading.toLowerCase().includes('line dance') &&
-    !recurring.body.toLowerCase().includes('line dance')
-      ? recurring
-      : null;
+    recurring && !recurring.days.includes('thursday') ? recurring : null;
 
   return (
     <PageShell global={_global} currentPath="/events">
@@ -84,13 +75,47 @@ export default async function EventsPage(): Promise<ReactNode> {
       ) : null}
       <PageHeader
         title={title}
-        eyebrow="Live Music & Special Happenings"
-        intro="Live music every Friday & Saturday, patio barbecue specials, and community events fairway-side at the 18th hole."
+        eyebrow="Live Music & Weekly Events"
+        intro="Wednesday night line dancing, live music Friday & Saturday nights, patio barbecue specials, and community events fairway-side at the 18th hole."
         imageSrc={getWpUploadUrl('IMG_2172.JPG.jpeg')}
       />
 
-      {/* Interactive Month Calendar View with Highlighted Bands & Touch/Hover Photo Popover */}
+      {/* Interactive Month Calendar View with Highlighted Bands, Wednesday Line Dancing & Touch/Hover Popover */}
       <MonthCalendar events={combinedUpcoming} />
+
+      {/* Weekly Wednesday Line Dancing Highlight */}
+      <Section spacing="tight" ariaLabelledBy="weekly-wednesday-line-dancing">
+        <Container>
+          <AnimatedReveal>
+            <div className="rounded-xl border border-sky-500/40 bg-surface-raised p-6 shadow-sm md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="flex flex-col gap-2.5 max-w-2xl">
+                <div className="inline-flex items-center gap-2 text-overline uppercase tracking-widest text-brand-primary font-bold">
+                  <Icon name="calendar" size={16} />
+                  <span>Every Wednesday Evening &middot; Outdoor Fairway Patio</span>
+                </div>
+                <Heading level={2} id="weekly-wednesday-line-dancing">
+                  Wednesday Night Line Dancing
+                </Heading>
+                <Text size="body-lg" tone="muted">
+                  Line dancing resumes this Wednesday on our outdoor fairway patio! Open to dancers of all skill levels &mdash; no cover charge. Arrive early for slow-smoked BBQ, burgers, and craft drinks.
+                </Text>
+              </div>
+              <div className="shrink-0 flex flex-col items-start md:items-end gap-1.5 rounded-xl bg-surface border border-border px-4 py-3">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-primary">
+                  {EVENTS_CATERING_LABEL} &amp; Scheduling
+                </span>
+                <a
+                  href={EVENTS_CATERING_PHONE_HREF}
+                  className="inline-flex items-center gap-2 font-display text-h4 font-bold text-ink hover:text-brand-primary transition-colors cursor-pointer"
+                >
+                  <Icon name="phone" size={16} />
+                  <span>{EVENTS_CATERING_PHONE_DISPLAY}</span>
+                </a>
+              </div>
+            </div>
+          </AnimatedReveal>
+        </Container>
+      </Section>
 
       {cleanRecurring ? <RecurringProgrammeCard recurring={cleanRecurring} /> : null}
 
@@ -136,13 +161,14 @@ export default async function EventsPage(): Promise<ReactNode> {
                 </div>
                 <div className="shrink-0">
                   <a
-                    href={OFFICIAL_PHONE_HREF}
+                    href={EVENTS_CATERING_PHONE_HREF}
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-border bg-surface text-ink text-body-sm font-bold hover:border-brand-primary hover:text-brand-primary transition-all hover:scale-[1.02] cursor-pointer whitespace-nowrap"
+                    aria-label={`${EVENTS_CATERING_LABEL} phone: ${EVENTS_CATERING_PHONE_DISPLAY}`}
                   >
                     <span className="text-brand-primary shrink-0">
                       <Icon name="phone" size={16} />
                     </span>
-                    <span>{OFFICIAL_PHONE_DISPLAY}</span>
+                    <span>{EVENTS_CATERING_PHONE_DISPLAY}</span>
                   </a>
                 </div>
               </div>

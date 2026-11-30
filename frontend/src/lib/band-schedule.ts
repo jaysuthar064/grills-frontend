@@ -7,7 +7,7 @@ export interface BandProfile {
   readonly genre: string;
   readonly description: string;
   readonly image?: ImageObject | undefined;
-  readonly badgeTone: 'amber' | 'orange' | 'emerald' | 'purple' | 'red' | 'neutral';
+  readonly badgeTone: 'amber' | 'orange' | 'emerald' | 'purple' | 'red' | 'sky' | 'neutral';
   readonly colorClasses: {
     readonly bg: string;
     readonly border: string;
@@ -26,6 +26,7 @@ export type BandKey =
   | 'captain-kori'
   | 'ashwater-saints'
   | 'deez-nutz'
+  | 'line-dancing'
   | 'live-music-tba';
 
 export const BAND_PROFILES: Record<BandKey, BandProfile> = {
@@ -153,6 +154,25 @@ export const BAND_PROFILES: Record<BandKey, BandProfile> = {
       pillText: 'text-red-300',
     },
     totalShows: 1,
+  },
+  'line-dancing': {
+    id: 'line-dancing',
+    name: 'Line Dancing',
+    shortName: 'Line Dancing',
+    genre: 'Wednesday Night Outdoor Patio Line Dancing',
+    description:
+      'Line dancing returns every Wednesday night on the fairway patio! Open to all skill levels, paired with slow-smoked BBQ and craft drafts.',
+    badgeTone: 'sky',
+    colorClasses: {
+      bg: 'bg-linear-to-r from-sky-950/90 via-stone-900/90 to-sky-950/90',
+      border: 'border-sky-500/70',
+      text: 'text-sky-200',
+      hoverBorder: 'hover:border-sky-400',
+      glow: 'hover:shadow-[0_4px_16px_rgba(14,165,233,0.35)]',
+      pillBg: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+      pillText: 'text-sky-300',
+    },
+    totalShows: 5,
   },
   'live-music-tba': {
     id: 'live-music-tba',
@@ -508,12 +528,61 @@ const RAW_SCHEDULED_BANDS: EventItem[] = [
   },
 ];
 
+const WEDNESDAY_LINE_DANCING_DATES: readonly string[] = [
+  '2026-12-02',
+  '2026-12-09',
+  '2026-12-16',
+  '2026-12-23',
+  '2026-12-30',
+];
+
+function createWednesdayLineDancingEvents(dates: readonly string[]): EventItem[] {
+  return dates.map((isoDate, index) => {
+    const [, monthStr = '12', dayStr = '02'] = isoDate.split('-');
+    const monthLabel = monthStr === '12' ? 'dec' : monthStr;
+    return {
+      id: 9201 + index,
+      slug: `line-dancing-${monthLabel}-${dayStr}`,
+      title: index === 0 ? 'Line Dancing Returns: Wednesday Night' : 'Wednesday Night Line Dancing',
+      performerName: 'Line Dancing',
+      summary:
+        index === 0
+          ? 'Line dancing resumes this Wednesday on our outdoor fairway patio! Open to all levels, with dinner, BBQ, and drinks available.'
+          : 'Weekly Wednesday night line dancing on the outdoor fairway patio. Open to dancers of all levels with great food and drinks.',
+      descriptionHtml:
+        '<p>Grab your boots and hit the outdoor fairway patio every Wednesday evening for weekly line dancing at Grill on the Green! Beginners and seasoned dancers are all welcome.</p>',
+      startDateTime: `${isoDate}T18:00:00-08:00`,
+      endDateTime: `${isoDate}T21:00:00-08:00`,
+      eventType: 'other',
+      isTicketed: false,
+      isRecurringInstance: true,
+      seo: {
+        title: `Wednesday Night Line Dancing (${monthStr}/${dayStr}) | Grill on the Green`,
+        description: 'Weekly Wednesday line dancing on the fairway patio at Grill on the Green in Simi Valley.',
+        noindex: false,
+      },
+    };
+  });
+}
+
 /**
- * Resolves band details, profile, badge colors, and authentic photography from an event item.
+ * Excludes any retired Thursday night dancing drafts while preserving
+ * official Wednesday Line Dancing and Friday/Saturday live concerts.
+ */
+export function isExcludedLegacyEvent(evt: EventItem): boolean {
+  const text = `${evt.title} ${evt.performerName ?? ''} ${evt.summary} ${evt.slug}`.toLowerCase();
+  return text.includes('thursday') && (text.includes('line danc') || text.includes('dance'));
+}
+
+/**
+ * Resolves band/event details, profile, badge colors, and authentic photography from an event item.
  */
 export function getBandProfileForEvent(evt: EventItem): BandProfile {
-  const text = `${evt.performerName || ''} ${evt.title} ${evt.summary}`.toLowerCase();
+  const text = `${evt.performerName ?? ''} ${evt.title} ${evt.summary}`.toLowerCase();
 
+  if (text.includes('line danc') || text.includes('line-danc') || text.includes('linedanc')) {
+    return BAND_PROFILES['line-dancing'];
+  }
   if (text.includes('zaremba')) {
     return BAND_PROFILES.zaremba;
   }
@@ -534,14 +603,20 @@ export function getBandProfileForEvent(evt: EventItem): BandProfile {
 }
 
 /**
- * Full live music schedule provided by client for October, November, and December 2026.
- * Attached with authentic client-provided band photography (Captain Kori, Zaremba, Todd Hines, AshWater Saints, Deez Nutz).
+ * Authoritative Fall/Winter schedule for October, November, and December 2026
+ * including Friday/Saturday live music (6:00 PM – 9:00 PM Pacific) and weekly
+ * Wednesday Line Dancing.
  */
-export const SCHEDULED_BANDS: EventItem[] = RAW_SCHEDULED_BANDS.map((evt) => {
-  const profile = getBandProfileForEvent(evt);
-  const item: EventItem = { ...evt };
-  if (profile.image) {
-    item.image = profile.image;
-  }
-  return item;
-});
+export const SCHEDULED_BANDS: EventItem[] = [
+  ...RAW_SCHEDULED_BANDS,
+  ...createWednesdayLineDancingEvents(WEDNESDAY_LINE_DANCING_DATES),
+]
+  .map((evt) => {
+    const profile = getBandProfileForEvent(evt);
+    const item: EventItem = { ...evt };
+    if (profile.image) {
+      item.image = profile.image;
+    }
+    return item;
+  })
+  .sort((a, b) => new Date(a.startDateTime).getTime() - new Date(b.startDateTime).getTime());

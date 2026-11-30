@@ -5,11 +5,18 @@ import type { ReactNode } from 'react';
 
 import { AnimatedReveal } from '@/components/primitives/animated-reveal';
 import { Heading } from '@/components/primitives/heading';
+import { Icon } from '@/components/primitives/icons/icon';
 import { Image } from '@/components/primitives/image';
 import { LinkButton } from '@/components/primitives/link-button';
 import { cn } from '@/lib/cn';
 import { normalizeMediaUrl } from '@/lib/media';
-import { OFFICIAL_PHONE_DISPLAY, OFFICIAL_PHONE_HREF } from '@/lib/site-contact';
+import {
+  EVENTS_CATERING_LABEL,
+  EVENTS_CATERING_PHONE_DISPLAY,
+  EVENTS_CATERING_PHONE_HREF,
+  OFFICIAL_PHONE_DISPLAY,
+  OFFICIAL_PHONE_HREF,
+} from '@/lib/site-contact';
 import { slugId } from '@/lib/slug';
 import type { HeroBlock } from '@/types/api';
 
@@ -158,9 +165,9 @@ export function Hero({ block, isPrimary = false }: HeroProps): ReactNode {
             </AnimatedReveal>
           ) : null}
 
-          {/* Action Buttons: View Menu & Call */}
+          {/* Action Buttons: View Menu, Main Phone & Events/Catering Direct Line */}
           <AnimatedReveal delay={0.35}>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-3 w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row items-center sm:items-start justify-center gap-4 pt-3 w-full sm:w-auto">
               <LinkButton
                 href={block.primaryCta.href || '/menu'}
                 variant="primary"
@@ -171,27 +178,47 @@ export function Hero({ block, isPrimary = false }: HeroProps): ReactNode {
                 {block.primaryCta.label || 'View Menu'}
               </LinkButton>
 
-              {block.secondaryCta ? (
-                <LinkButton
-                  href={block.secondaryCta.href}
-                  variant="secondary"
-                  size="lg"
-                  isExternal={block.secondaryCta.isExternal}
-                  className="w-full sm:w-auto min-w-[210px] border-white/85 text-white hover:bg-white/20 hover:border-white shadow-[0_10px_25px_rgba(0,0,0,0.4)] px-8 text-base font-bold tracking-wider uppercase backdrop-blur-sm"
-                >
-                  {block.secondaryCta.label}
-                </LinkButton>
-              ) : (
-                <LinkButton
-                  href={OFFICIAL_PHONE_HREF}
-                  variant="secondary"
-                  size="lg"
-                  isExternal
-                  className="w-full sm:w-auto min-w-[210px] border-white/85 text-white hover:bg-white/20 hover:border-white shadow-[0_10px_25px_rgba(0,0,0,0.4)] px-8 text-base font-bold tracking-wider uppercase backdrop-blur-sm"
-                >
-                  Call {OFFICIAL_PHONE_DISPLAY}
-                </LinkButton>
-              )}
+              <div className="flex flex-col items-center gap-2.5 w-full sm:w-auto">
+                {block.secondaryCta ? (
+                  <LinkButton
+                    href={block.secondaryCta.href}
+                    variant="secondary"
+                    size="lg"
+                    isExternal={block.secondaryCta.isExternal}
+                    className="w-full sm:w-auto min-w-[210px] border-white/85 text-white hover:bg-white/20 hover:border-white shadow-[0_10px_25px_rgba(0,0,0,0.4)] px-8 text-base font-bold tracking-wider uppercase backdrop-blur-sm"
+                  >
+                    {block.secondaryCta.label}
+                  </LinkButton>
+                ) : (
+                  <LinkButton
+                    href={OFFICIAL_PHONE_HREF}
+                    variant="secondary"
+                    size="lg"
+                    isExternal
+                    className="w-full sm:w-auto min-w-[210px] border-white/85 text-white hover:bg-white/20 hover:border-white shadow-[0_10px_25px_rgba(0,0,0,0.4)] px-8 text-base font-bold tracking-wider uppercase backdrop-blur-sm"
+                  >
+                    Call {OFFICIAL_PHONE_DISPLAY}
+                  </LinkButton>
+                )}
+
+                {isPrimary ? (
+                  <a
+                    href={EVENTS_CATERING_PHONE_HREF}
+                    aria-label={`${EVENTS_CATERING_LABEL}: ${EVENTS_CATERING_PHONE_DISPLAY}`}
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-black/55 hover:bg-black/75 border border-white/25 hover:border-amber-300/75 px-4 py-1.5 text-sm font-medium text-white backdrop-blur-md shadow-lg transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+                  >
+                    <span className="text-amber-300 shrink-0">
+                      <Icon name="phone" size={16} />
+                    </span>
+                    <span className="font-bold tracking-wide whitespace-nowrap">
+                      {EVENTS_CATERING_PHONE_DISPLAY}
+                    </span>
+                    <span className="rounded-full bg-amber-400/20 border border-amber-300/40 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-200 whitespace-nowrap">
+                      {EVENTS_CATERING_LABEL}
+                    </span>
+                  </a>
+                ) : null}
+              </div>
             </div>
           </AnimatedReveal>
         </div>

@@ -16,6 +16,11 @@ import {
   setMobileNavOpen,
   subscribeMobileNav,
 } from '@/lib/mobile-nav-store';
+import {
+  EVENTS_CATERING_LABEL,
+  EVENTS_CATERING_PHONE_DISPLAY,
+  EVENTS_CATERING_PHONE_HREF,
+} from '@/lib/site-contact';
 import type { GlobalData } from '@/types/api';
 
 /*
@@ -219,12 +224,23 @@ export function MobileNav({ global }: MobileNavProps): ReactNode {
                   })}
                 </nav>
 
-                <a
-                  href={location.phoneHref}
-                  className="font-body text-body-lg text-brand font-semibold"
-                >
-                  Call {location.phone}
-                </a>
+                <div className="flex flex-col gap-1.5">
+                  <a
+                    href={location.phoneHref}
+                    className="font-body text-body-lg text-brand font-semibold"
+                  >
+                    Call {location.phone}
+                  </a>
+                  <a
+                    href={EVENTS_CATERING_PHONE_HREF}
+                    className="font-body text-body-sm text-ink-muted hover:text-brand font-medium inline-flex items-center gap-2"
+                  >
+                    <span className="font-semibold text-ink">{EVENTS_CATERING_PHONE_DISPLAY}</span>
+                    <span className="text-caption uppercase tracking-wider text-brand-primary font-bold">
+                      {EVENTS_CATERING_LABEL}
+                    </span>
+                  </a>
+                </div>
 
                 <SocialLinks links={social} siteName={site.name} />
               </div>

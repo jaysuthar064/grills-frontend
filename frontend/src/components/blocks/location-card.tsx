@@ -3,6 +3,9 @@ import type { ReactNode } from 'react';
 import { LinkButton } from '@/components/primitives/link-button';
 import { Text } from '@/components/primitives/text';
 import {
+  EVENTS_CATERING_LABEL,
+  EVENTS_CATERING_PHONE_DISPLAY,
+  EVENTS_CATERING_PHONE_HREF,
   OFFICIAL_DIRECTIONS_URL,
   OFFICIAL_EMAIL,
   OFFICIAL_PHONE_DISPLAY,
@@ -64,6 +67,17 @@ export function LocationCard({
         >
           {OFFICIAL_PHONE_DISPLAY}
         </a>
+        <div className="flex flex-wrap items-center gap-2 font-body">
+          <a
+            href={EVENTS_CATERING_PHONE_HREF}
+            className="font-semibold text-ink transition-colors hover:text-brand"
+          >
+            {EVENTS_CATERING_PHONE_DISPLAY}
+          </a>
+          <span className="rounded-full bg-surface-sunken border border-border px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-ink-muted">
+            {EVENTS_CATERING_LABEL}
+          </span>
+        </div>
         <a
           href={`mailto:${OFFICIAL_EMAIL}`}
           className="font-body font-semibold text-brand-primary transition-colors hover:underline break-all"

@@ -20,6 +20,8 @@ import { buildMetadata } from '@/lib/seo';
 import {
   buildBookingMailtoHref,
   COORDINATOR_NAME,
+  EVENTS_CATERING_PHONE_DISPLAY,
+  EVENTS_CATERING_PHONE_HREF,
   OFFICIAL_EMAIL,
   OFFICIAL_PHONE_DISPLAY,
   OFFICIAL_PHONE_HREF,
@@ -204,11 +206,11 @@ export default async function ContactPage(): Promise<ReactNode> {
                           Email: {OFFICIAL_EMAIL}
                         </LinkButton>
                         <LinkButton
-                          href={OFFICIAL_PHONE_HREF}
+                          href={EVENTS_CATERING_PHONE_HREF}
                           variant="secondary"
                           size="md"
                         >
-                          Call: {OFFICIAL_PHONE_DISPLAY}
+                          Call: {EVENTS_CATERING_PHONE_DISPLAY}
                         </LinkButton>
                         <LinkButton
                           href="#contact-form-section"

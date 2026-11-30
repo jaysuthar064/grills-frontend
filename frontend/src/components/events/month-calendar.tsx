@@ -101,11 +101,12 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
     }
 
     const profile = getBandProfileForEvent(evt);
+    const isLineDancing = profile.id === 'line-dancing';
     const bandName = evt.performerName || evt.title.replace(/^Live Music:\s*/i, '');
     const parts = parsePacificDate(evt.startDateTime);
     const dateStr = `${parts.monthName} ${parts.day}, ${parts.year}`;
 
-    const timeStr = '6:00 PM – 9:00 PM';
+    const timeStr = isLineDancing ? 'Wednesday Evenings' : '6:00 PM – 9:00 PM';
 
     const rect = e.currentTarget.getBoundingClientRect();
     const alignRight = rect.left + 350 > window.innerWidth;
@@ -116,7 +117,7 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
       bandName,
       genre: profile.genre,
       timeStr,
-      stage: 'Fairway Patio Stage (Heated)',
+      stage: isLineDancing ? 'Outdoor Fairway Patio' : 'Fairway Patio Stage (Heated)',
       profile,
       dateStr,
       x: alignRight ? rect.right : rect.left,
@@ -146,7 +147,8 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
   });
 
   const filterOptions = [
-    { id: 'all', label: 'All Shows', count: events.length, icon: '🎵' },
+    { id: 'all', label: 'All Events', count: events.length, icon: '🎵' },
+    { id: 'line-dancing', label: 'Line Dancing (Wed)', count: countByBandId.get('line-dancing') ?? 0, icon: '💃' },
     { id: 'zaremba', label: 'Zaremba', count: countByBandId.get('zaremba') ?? 0, icon: '⚡' },
     { id: 'todd-hines-band', label: 'Todd Hines Band', count: countByBandId.get('todd-hines-band') ?? 0, icon: '🤠' },
     { id: 'captain-kori', label: 'Captain Kori', count: countByBandId.get('captain-kori') ?? 0, icon: '🌊' },
@@ -172,7 +174,7 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                   {monthName} {currentYear} Calendar
                 </Heading>
                 <p className="text-body-sm text-ink-muted mt-1">
-                  Live music every Friday &amp; Saturday evening. Tap or hover any band name for showtimes and performance details.
+                  Line dancing every Wednesday evening &amp; live music every Friday &amp; Saturday night. Tap or hover any event for details.
                 </p>
               </div>
 
@@ -312,13 +314,19 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
 
                     // Day of week for this specific day
                     const dayOfWeek = new Date(currentYear, currentMonth, dayNumber).getDay();
+                    const isWednesday = dayOfWeek === 3;
                     const isFridayOrSaturday = dayOfWeek === 5 || dayOfWeek === 6;
+                    const firstDayProfile = dayEvents[0] ? getBandProfileForEvent(dayEvents[0]) : null;
+                    const isDayLineDancingOnly =
+                      dayEvents.length === 1 && firstDayProfile?.id === 'line-dancing';
 
                     return (
                       <div
                         key={dayNumber}
                         className={`min-h-[105px] p-2 flex flex-col gap-1 transition-colors ${
-                          isFridayOrSaturday ? 'bg-surface/90 hover:bg-surface-raised' : 'bg-surface/50'
+                          isFridayOrSaturday || isWednesday
+                            ? 'bg-surface/90 hover:bg-surface-raised'
+                            : 'bg-surface/50'
                         }`}
                       >
                         {/* Day Number Header */}
@@ -327,15 +335,29 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                             className={`text-body-sm font-bold w-6 h-6 flex items-center justify-center rounded-full ${
                               isFridayOrSaturday
                                 ? 'text-brand-primary bg-brand-primary/10 font-black'
-                                : 'text-ink'
+                                : isWednesday && dayEvents.length > 0
+                                  ? 'text-sky-600 dark:text-sky-400 bg-sky-500/15 font-black'
+                                  : 'text-ink'
                             }`}
                           >
                             {dayNumber}
                           </span>
                           {dayEvents.length > 0 ? (
-                            <span className="text-[10px] uppercase font-bold text-amber-600 flex items-center gap-1">
-                              <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" />
-                              {dayEvents.length === 1 ? 'Live Act' : `${dayEvents.length} Acts`}
+                            <span
+                              className={`text-[10px] uppercase font-bold flex items-center gap-1 ${
+                                isDayLineDancingOnly ? 'text-sky-600 dark:text-sky-400' : 'text-amber-600'
+                              }`}
+                            >
+                              <span
+                                className={`h-1.5 w-1.5 rounded-full animate-pulse ${
+                                  isDayLineDancingOnly ? 'bg-sky-500' : 'bg-amber-500'
+                                }`}
+                              />
+                              {dayEvents.length === 1
+                                ? isDayLineDancingOnly
+                                  ? 'Wed Night'
+                                  : 'Live Act'
+                                : `${dayEvents.length} Events`}
                             </span>
                           ) : null}
                         </div>
@@ -344,6 +366,7 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                         <div className="flex flex-col gap-1.5 mt-1 overflow-y-auto max-h-[100px]">
                           {dayEvents.map((evt) => {
                             const profile = getBandProfileForEvent(evt);
+                            const isLineDancing = profile.id === 'line-dancing';
                             const bandName = evt.performerName || evt.title.replace(/^Live Music:\s*/i, '');
 
                             // Check filter match
@@ -372,20 +395,32 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                                 } ${isSelected ? 'ring-2 ring-amber-400 scale-[1.04]' : ''} ${
                                   isDimmed ? 'opacity-30 grayscale' : 'opacity-100 hover:scale-[1.02]'
                                 }`}
-                                title={`${bandName} — Showtime details`}
+                                title={`${bandName} — Event details`}
                               >
                                 <div className="flex items-center justify-between gap-1">
                                   <div className="flex items-center gap-1.5 min-w-0">
                                     <span className="relative flex h-1.5 w-1.5 shrink-0">
-                                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-                                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-amber-500" />
+                                      <span
+                                        className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
+                                          isLineDancing ? 'bg-sky-400' : 'bg-amber-400'
+                                        }`}
+                                      />
+                                      <span
+                                        className={`relative inline-flex rounded-full h-1.5 w-1.5 ${
+                                          isLineDancing ? 'bg-sky-500' : 'bg-amber-500'
+                                        }`}
+                                      />
                                     </span>
                                     <span className={`text-[11px] font-bold truncate ${profile.colorClasses.text}`}>
-                                      🎸 {bandName}
+                                      {isLineDancing ? '💃' : '🎸'} {bandName}
                                     </span>
                                   </div>
-                                  <span className="text-[9px] font-bold uppercase tracking-wider text-amber-400/90 shrink-0">
-                                    6 PM
+                                  <span
+                                    className={`text-[9px] font-bold uppercase tracking-wider shrink-0 ${
+                                      isLineDancing ? 'text-sky-300' : 'text-amber-400/90'
+                                    }`}
+                                  >
+                                    {isLineDancing ? 'Wed' : '6 PM'}
                                   </span>
                                 </div>
                               </button>
@@ -444,9 +479,19 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
               </div>
             ) : (
               <div className="flex items-start justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
-                  Live Patio Concert
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${
+                    activePreview.profile.id === 'line-dancing'
+                      ? 'bg-sky-500/20 text-sky-300 border-sky-500/40'
+                      : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                  }`}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full animate-pulse ${
+                      activePreview.profile.id === 'line-dancing' ? 'bg-sky-400' : 'bg-amber-400'
+                    }`}
+                  />
+                  {activePreview.profile.id === 'line-dancing' ? 'Weekly Patio Event' : 'Live Patio Concert'}
                 </span>
                 <button
                   type="button"
@@ -475,12 +520,14 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
             {/* Timing & Stage Grid */}
             <div className="grid grid-cols-2 gap-2 text-[11px] py-2 border-y border-white/10">
               <div className="flex flex-col">
-                <span className="text-[10px] uppercase font-bold text-amber-400">Showtime</span>
+                <span className="text-[10px] uppercase font-bold text-amber-400">
+                  {activePreview.profile.id === 'line-dancing' ? 'Schedule' : 'Showtime'}
+                </span>
                 <span className="font-bold text-white">{activePreview.timeStr}</span>
               </div>
               <div className="flex flex-col">
-                <span className="text-[10px] uppercase font-bold text-amber-400">Stage</span>
-                <span className="font-bold text-white">Fairway Patio</span>
+                <span className="text-[10px] uppercase font-bold text-amber-400">Location</span>
+                <span className="font-bold text-white">{activePreview.stage}</span>
               </div>
             </div>
 

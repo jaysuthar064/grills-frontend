@@ -35,6 +35,7 @@ export function EventCard({
   headingLevel = 3,
 }: EventCardProps): ReactNode {
   const profile = getBandProfileForEvent(event);
+  const isLineDancing = profile.id === 'line-dancing';
   const bandImage = event.image || profile?.image;
   const hasPerformer =
     event.performerName !== undefined && event.performerName !== '';
@@ -62,13 +63,20 @@ export function EventCard({
         </span>
       </time>
 
-      {/* Main Details (Band Name, Time, Stage, Summary) */}
+      {/* Main Details (Band/Event Name, Time, Stage, Summary) */}
       <div className="flex flex-1 flex-col gap-2">
         <div className="flex flex-wrap items-center gap-2">
           {hasPerformer ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-primary/10 px-3 py-0.5 text-[11px] font-bold text-brand-primary border border-brand-primary/20">
-              <span>🎸</span>
-              <span>{event.performerName}</span>
+            <span
+              className={cn(
+                'inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-[11px] font-bold border',
+                isLineDancing
+                  ? 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/30'
+                  : 'bg-brand-primary/10 text-brand-primary border-brand-primary/20',
+              )}
+            >
+              <span>{isLineDancing ? '💃' : '🎸'}</span>
+              <span>{isLineDancing ? 'Weekly Line Dancing' : event.performerName}</span>
             </span>
           ) : null}
           {!event.isTicketed ? (
@@ -108,7 +116,7 @@ export function EventCard({
               />
             </svg>
             <time dateTime={event.startDateTime} className="font-bold text-ink">
-              {formatEventTime(event.startDateTime)}
+              {isLineDancing ? 'Wednesday Evenings' : formatEventTime(event.startDateTime)}
             </time>
           </div>
 
@@ -132,7 +140,9 @@ export function EventCard({
                 d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
               />
             </svg>
-            <span className="font-medium">Fairway Patio Stage (Heated Patio)</span>
+            <span className="font-medium">
+              {isLineDancing ? 'Outdoor Fairway Patio' : 'Fairway Patio Stage (Heated Patio)'}
+            </span>
           </div>
 
           {event.isTicketed ? (

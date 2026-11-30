@@ -93,7 +93,7 @@ function gotg_seed_location() {
 			'_gotg_country'        => 'US',
 			'_gotg_latitude'       => 34.263611,
 			'_gotg_longitude'      => -118.735278,
-			'_gotg_phone'          => '805-750-2042',
+			'_gotg_phone'          => '805-842-2947',
 			'_gotg_email'          => 'Mleonard@lee-re.com',
 			'_gotg_directions_url' => 'https://maps.google.com/?cid=0000000000000000000',
 			'_gotg_parking_note'   => 'Free parking in the clubhouse lot. Enter from Alamo Street.',
@@ -113,7 +113,7 @@ function gotg_seed_pages() {
 		array( 'slug' => 'menu', 'title' => 'Menu', 'seo_title' => 'Menu | Grill on the Green', 'seo_description' => 'Breakfast, lunch, and dinner. Smoked brisket, ribs, burgers, and American classics in Simi Valley.' ),
 		array( 'slug' => 'events', 'title' => 'Events', 'seo_title' => 'Events & Live Music | Grill on the Green', 'seo_description' => 'Live music every Friday and Saturday from 6pm, plus special events at Grill on the Green.' ),
 		array( 'slug' => 'about', 'title' => 'About', 'seo_title' => 'About | Grill on the Green', 'seo_description' => 'Mark runs the course, Marco runs the smoker. The story behind Grill on the Green.' ),
-		array( 'slug' => 'contact', 'title' => 'Contact', 'seo_title' => 'Contact & Hours | Grill on the Green', 'seo_description' => 'Call (805) 750-2042. Open daily 6am to 9pm at Simi Hills Golf Course, Simi Valley.' ),
+		array( 'slug' => 'contact', 'title' => 'Contact', 'seo_title' => 'Contact & Hours | Grill on the Green', 'seo_description' => 'Call 805-842-2947. Open daily 6am to 9pm at Simi Hills Golf Course, Simi Valley.' ),
 	);
 }
 
@@ -700,8 +700,8 @@ function gotg_seed_reusable_blocks() {
 			'type'      => 'cta_band',
 			'heading'   => 'Reserve a table',
 			'body'      => 'Walk-ins are always welcome. For a large party, give us a call and we will set it up.',
-			'cta_label' => 'Call (805) 750-2042',
-			'cta_url'   => 'tel:+18057502042',
+			'cta_label' => 'Call 805-842-2947',
+			'cta_url'   => 'tel:8058422947',
 			'style'     => 'ink',
 		),
 	);
@@ -730,8 +730,8 @@ function gotg_seed_page_blocks() {
 				'overlay'             => 45,
 				'primary_cta_label'   => 'View the menu',
 				'primary_cta_url'     => '/menu',
-				'secondary_cta_label' => 'Call (805) 750-2042',
-				'secondary_cta_url'   => 'tel:+18057502042',
+				'secondary_cta_label' => 'Call 805-842-2947',
+				'secondary_cta_url'   => 'tel:8058422947',
 			),
 			array(
 				'type'    => 'text',
