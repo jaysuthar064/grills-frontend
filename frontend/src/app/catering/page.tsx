@@ -14,7 +14,11 @@ import { JsonLd } from '@/components/seo/json-ld';
 import { getCatering } from '@/lib/api';
 import { getWpUploadUrl, normalizeMediaUrl, PUBLIC_WP_URL } from '@/lib/media';
 import { buildMetadata } from '@/lib/seo';
-import { EVENTS_CATERING_PHONE_DISPLAY, EVENTS_CATERING_PHONE_HREF } from '@/lib/site-contact';
+import {
+  EVENTS_CATERING_PHONE_DISPLAY,
+  EVENTS_CATERING_PHONE_HREF,
+  OFFICIAL_EMAIL,
+} from '@/lib/site-contact';
 import type { PageBlock } from '@/types/api';
 
 export const revalidate = 60;
@@ -36,8 +40,8 @@ export default async function CateringPage(): Promise<ReactNode> {
     'Slow-smoked Texas brisket, baby back ribs, and fresh golf-side classics for your next event. From intimate family feasts to 500-person tournament banquets.';
   const heroPrimaryLabel = heroBlock?.primaryCta?.label || 'Request Catering Quote';
   const heroPrimaryUrl = heroBlock?.primaryCta?.href || '#catering-form';
-  const heroSecondaryLabel = heroBlock?.secondaryCta?.label || `Call Catering: ${EVENTS_CATERING_PHONE_DISPLAY}`;
-  const heroSecondaryUrl = heroBlock?.secondaryCta?.href || EVENTS_CATERING_PHONE_HREF;
+  const heroSecondaryLabel = `Call Catering: ${EVENTS_CATERING_PHONE_DISPLAY}`;
+  const heroSecondaryUrl = EVENTS_CATERING_PHONE_HREF;
   const heroVideo = heroBlock?.videoUrl ? normalizeMediaUrl(heroBlock.videoUrl) : getWpUploadUrl('IMG_2207.mp4');
   const heroPoster = heroBlock?.image?.src ? normalizeMediaUrl(heroBlock.image.src) : getWpUploadUrl('IMG_2175.JPG.jpeg');
 
@@ -123,7 +127,13 @@ export default async function CateringPage(): Promise<ReactNode> {
                   <LinkButton href={heroPrimaryUrl} variant="primary" size="lg">
                     {heroPrimaryLabel}
                   </LinkButton>
-                  <LinkButton href={heroSecondaryUrl} variant="secondary" size="lg" isExternal={heroSecondaryUrl.startsWith('tel:') || heroSecondaryUrl.startsWith('http')}>
+                  <LinkButton
+                    href={heroSecondaryUrl}
+                    variant="secondary"
+                    size="lg"
+                    isExternal
+                    className="border-white/85 text-white hover:bg-white/20 hover:border-white backdrop-blur-sm"
+                  >
                     {heroSecondaryLabel}
                   </LinkButton>
                 </div>
@@ -223,6 +233,21 @@ export default async function CateringPage(): Promise<ReactNode> {
                         <Heading level={4} visualLevel="h4">Direct Catering &amp; Events Line</Heading>
                         <a href={EVENTS_CATERING_PHONE_HREF} className="text-brand-primary font-bold text-lg hover:underline">
                           {EVENTS_CATERING_PHONE_DISPLAY}
+                        </a>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-4 border-t border-border pt-4">
+                      <div className="p-3 bg-brand-primary-subtle text-brand-primary rounded-full">
+                        <Icon name="mail" size={24} />
+                      </div>
+                      <div className="min-w-0">
+                        <Heading level={4} visualLevel="h4">Email Inquiries</Heading>
+                        <a
+                          href={`mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent('Catering Inquiry - Grill on the Green')}`}
+                          className="text-brand-primary font-bold text-base sm:text-lg hover:underline break-all"
+                        >
+                          {OFFICIAL_EMAIL}
                         </a>
                       </div>
                     </div>
