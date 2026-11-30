@@ -20,6 +20,8 @@
  * branch below can be removed and delivery is live with no other change.
  */
 
+import { OFFICIAL_EMAIL, OFFICIAL_PHONE_DISPLAY } from '@/lib/site-contact';
+
 const MIN_SUBMIT_MS = 3000;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^[\d+\-()\s]+$/;
@@ -31,7 +33,7 @@ export interface ContactFormResult {
 }
 
 const CONTACT_FALLBACK =
-  'We could not send your message. Please call 805-842-2947 or email us directly.';
+  `We could not send your message. Please call ${OFFICIAL_PHONE_DISPLAY} or email us directly.`;
 
 function readString(formData: FormData, key: string): string {
   const value = formData.get(key);
@@ -148,7 +150,7 @@ export async function submitContact(
 
   // 2. Fallback to Resend API if configured
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_FORM_TO || 'bbq101catering@yahoo.com';
+  const to = process.env.CONTACT_FORM_TO || OFFICIAL_EMAIL;
   const from = process.env.CONTACT_FORM_FROM;
 
   if (apiKey && to && from) {

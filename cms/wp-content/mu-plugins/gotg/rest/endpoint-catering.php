@@ -63,8 +63,8 @@ function gotg_ensure_catering_page() {
 				'overlay'             => 30,
 				'primary_cta_label'   => 'Request Catering Quote',
 				'primary_cta_url'     => '#catering-form',
-				'secondary_cta_label' => 'Call Catering: 805-842-2947',
-				'secondary_cta_url'   => 'tel:+18058422947',
+				'secondary_cta_label' => 'Call Catering: (805) 750-2042',
+				'secondary_cta_url'   => 'tel:+18057502042',
 			),
 			array(
 				'type'       => 'split_feature',
@@ -79,8 +79,8 @@ function gotg_ensure_catering_page() {
 				'type'      => 'cta_band',
 				'heading'   => 'Plan Your Event With Us',
 				'body'      => 'Tell us your date, expected headcount, and preferred meats. Our catering manager will contact you within 24 hours.',
-				'cta_label' => 'Call 805-842-2947',
-				'cta_url'   => 'tel:+18058422947',
+				'cta_label' => 'Call (805) 750-2042',
+				'cta_url'   => 'tel:+18057502042',
 				'style'     => 'brand',
 			),
 		);

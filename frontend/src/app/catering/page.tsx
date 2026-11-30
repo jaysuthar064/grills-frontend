@@ -7,12 +7,14 @@ import { PageShell } from '@/components/layout/page-shell';
 import { Section } from '@/components/layout/section';
 import { AnimatedReveal } from '@/components/primitives/animated-reveal';
 import { Heading } from '@/components/primitives/heading';
+import { Icon } from '@/components/primitives/icons/icon';
 import { LinkButton } from '@/components/primitives/link-button';
 import { Text } from '@/components/primitives/text';
 import { JsonLd } from '@/components/seo/json-ld';
 import { getCatering } from '@/lib/api';
 import { getWpUploadUrl, normalizeMediaUrl, PUBLIC_WP_URL } from '@/lib/media';
 import { buildMetadata } from '@/lib/seo';
+import { OFFICIAL_PHONE_DISPLAY, OFFICIAL_PHONE_HREF } from '@/lib/site-contact';
 import type { PageBlock } from '@/types/api';
 
 export const revalidate = 60;
@@ -34,8 +36,8 @@ export default async function CateringPage(): Promise<ReactNode> {
     'Slow-smoked Texas brisket, baby back ribs, and fresh golf-side classics for your next event. From intimate family feasts to 500-person tournament banquets.';
   const heroPrimaryLabel = heroBlock?.primaryCta?.label || 'Request Catering Quote';
   const heroPrimaryUrl = heroBlock?.primaryCta?.href || '#catering-form';
-  const heroSecondaryLabel = heroBlock?.secondaryCta?.label || 'Call Catering: 805-842-2947';
-  const heroSecondaryUrl = heroBlock?.secondaryCta?.href || 'tel:+18058422947';
+  const heroSecondaryLabel = heroBlock?.secondaryCta?.label || `Call Catering: ${OFFICIAL_PHONE_DISPLAY}`;
+  const heroSecondaryUrl = heroBlock?.secondaryCta?.href || OFFICIAL_PHONE_HREF;
   const heroVideo = heroBlock?.videoUrl ? normalizeMediaUrl(heroBlock.videoUrl) : getWpUploadUrl('IMG_2207.mp4');
   const heroPoster = heroBlock?.image?.src ? normalizeMediaUrl(heroBlock.image.src) : getWpUploadUrl('IMG_2175.JPG.jpeg');
 
@@ -78,7 +80,7 @@ export default async function CateringPage(): Promise<ReactNode> {
           name: 'Grill On the Green Catering',
           description: 'Full service and drop-off BBQ catering in Simi Valley, California.',
           url: `${PUBLIC_WP_URL}/catering`,
-          telephone: '805-842-2947',
+          telephone: OFFICIAL_PHONE_DISPLAY,
         }}
       />
       <PageShell global={_global} currentPath="/catering">
@@ -215,14 +217,12 @@ export default async function CateringPage(): Promise<ReactNode> {
                   <div className="flex flex-col gap-4 bg-surface-raised p-6 rounded-xl border border-border mt-4">
                     <div className="flex items-center gap-4">
                       <div className="p-3 bg-brand-primary-subtle text-brand-primary rounded-full">
-                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h32a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5z" />
-                        </svg>
+                        <Icon name="phone" size={24} />
                       </div>
                       <div>
                         <Heading level={4} visualLevel="h4">Direct Catering Hotline</Heading>
-                        <a href="tel:+18058422947" className="text-brand-primary font-bold text-lg hover:underline">
-                          805-842-2947
+                        <a href={OFFICIAL_PHONE_HREF} className="text-brand-primary font-bold text-lg hover:underline">
+                          {OFFICIAL_PHONE_DISPLAY}
                         </a>
                       </div>
                     </div>

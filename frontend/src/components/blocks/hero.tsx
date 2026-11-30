@@ -9,6 +9,7 @@ import { Image } from '@/components/primitives/image';
 import { LinkButton } from '@/components/primitives/link-button';
 import { cn } from '@/lib/cn';
 import { normalizeMediaUrl } from '@/lib/media';
+import { OFFICIAL_PHONE_DISPLAY, OFFICIAL_PHONE_HREF } from '@/lib/site-contact';
 import { slugId } from '@/lib/slug';
 import type { HeroBlock } from '@/types/api';
 
@@ -182,13 +183,13 @@ export function Hero({ block, isPrimary = false }: HeroProps): ReactNode {
                 </LinkButton>
               ) : (
                 <LinkButton
-                  href="tel:+18058422947"
+                  href={OFFICIAL_PHONE_HREF}
                   variant="secondary"
                   size="lg"
                   isExternal
                   className="w-full sm:w-auto min-w-[210px] border-white/85 text-white hover:bg-white/20 hover:border-white shadow-[0_10px_25px_rgba(0,0,0,0.4)] px-8 text-base font-bold tracking-wider uppercase backdrop-blur-sm"
                 >
-                  Call 805-842-2947
+                  Call {OFFICIAL_PHONE_DISPLAY}
                 </LinkButton>
               )}
             </div>

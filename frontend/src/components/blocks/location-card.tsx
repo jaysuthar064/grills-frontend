@@ -2,6 +2,12 @@ import type { ReactNode } from 'react';
 
 import { LinkButton } from '@/components/primitives/link-button';
 import { Text } from '@/components/primitives/text';
+import {
+  OFFICIAL_DIRECTIONS_URL,
+  OFFICIAL_EMAIL,
+  OFFICIAL_PHONE_DISPLAY,
+  OFFICIAL_PHONE_HREF,
+} from '@/lib/site-contact';
 import type { Hours, Location } from '@/types/api';
 
 /*
@@ -29,7 +35,7 @@ export function LocationCard({
 
   const directionsUrl =
     !location.directionsUrl || location.directionsUrl.includes('cid=0000000000000000000')
-      ? 'https://www.google.com/maps/dir/?api=1&destination=Grill+on+the+Green,+5031+Alamo+St,+Simi+Valley,+CA+93063'
+      ? OFFICIAL_DIRECTIONS_URL
       : location.directionsUrl;
 
   return (
@@ -53,16 +59,16 @@ export function LocationCard({
 
       <div className="flex flex-col gap-1.5 pt-1">
         <a
-          href={location.phoneHref}
+          href={OFFICIAL_PHONE_HREF}
           className="font-body font-semibold text-ink transition-colors hover:text-brand"
         >
-          {location.phone}
+          {OFFICIAL_PHONE_DISPLAY}
         </a>
         <a
-          href="mailto:bbq101catering@yahoo.com"
-          className="font-body font-semibold text-brand-primary transition-colors hover:underline"
+          href={`mailto:${OFFICIAL_EMAIL}`}
+          className="font-body font-semibold text-brand-primary transition-colors hover:underline break-all"
         >
-          bbq101catering@yahoo.com
+          {OFFICIAL_EMAIL}
         </a>
       </div>
 

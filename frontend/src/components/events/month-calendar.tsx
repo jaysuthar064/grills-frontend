@@ -32,9 +32,9 @@ interface ActiveBandPreview {
 }
 
 export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
-  // Default to November 2026 (active schedule season)
+  // Default to December 2026 (active holiday schedule month)
   const [currentYear, setCurrentYear] = useState(2026);
-  const [currentMonth, setCurrentMonth] = useState(10); // 10 is November (0-indexed)
+  const [currentMonth, setCurrentMonth] = useState(11); // 11 is December (0-indexed)
   const [selectedBandFilter, setSelectedBandFilter] = useState<string>('all');
   const [activePreview, setActivePreview] = useState<ActiveBandPreview | null>(null);
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -138,14 +138,20 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
     }
   };
 
-  // Quick filter buttons data
+  // Derive quick-filter show counts directly from the active schedule so counts never drift
+  const countByBandId = new Map<string, number>();
+  events.forEach((evt) => {
+    const bandId = getBandProfileForEvent(evt).id;
+    countByBandId.set(bandId, (countByBandId.get(bandId) ?? 0) + 1);
+  });
+
   const filterOptions = [
-    { id: 'all', label: 'All Shows', count: 17, icon: '🎵' },
-    { id: 'zaremba', label: 'Zaremba', count: 7, icon: '⚡' },
-    { id: 'todd-hines-band', label: 'Todd Hines Band', count: 4, icon: '🤠' },
-    { id: 'captain-kori', label: 'Captain Kori', count: 3, icon: '🌊' },
-    { id: 'ashwater-saints', label: 'AshWater Saints', count: 1, icon: '🦅' },
-    { id: 'deez-nutz', label: 'Deez Nutz', count: 1, icon: '🔥' },
+    { id: 'all', label: 'All Shows', count: events.length, icon: '🎵' },
+    { id: 'zaremba', label: 'Zaremba', count: countByBandId.get('zaremba') ?? 0, icon: '⚡' },
+    { id: 'todd-hines-band', label: 'Todd Hines Band', count: countByBandId.get('todd-hines-band') ?? 0, icon: '🤠' },
+    { id: 'captain-kori', label: 'Captain Kori', count: countByBandId.get('captain-kori') ?? 0, icon: '🌊' },
+    { id: 'ashwater-saints', label: 'AshWater Saints', count: countByBandId.get('ashwater-saints') ?? 0, icon: '🦅' },
+    { id: 'deez-nutz', label: 'Deez Nutz', count: countByBandId.get('deez-nutz') ?? 0, icon: '🔥' },
   ];
 
   return (

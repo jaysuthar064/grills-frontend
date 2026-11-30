@@ -5,6 +5,7 @@ import { AnimatedReveal } from '@/components/primitives/animated-reveal';
 import { Heading } from '@/components/primitives/heading';
 import { LinkButton } from '@/components/primitives/link-button';
 import { cn } from '@/lib/cn';
+import { OFFICIAL_PHONE_DISPLAY, OFFICIAL_PHONE_HREF } from '@/lib/site-contact';
 import { slugId } from '@/lib/slug';
 import type { CtaBandBlock } from '@/types/api';
 
@@ -107,13 +108,13 @@ export function CtaBand({ block }: CtaBandProps): ReactNode {
 
               {isComeHungry ? (
                 <LinkButton
-                  href="tel:+18058422947"
+                  href={OFFICIAL_PHONE_HREF}
                   variant="secondary"
                   size="lg"
                   isExternal
                   className="w-full sm:w-auto border-white/80 text-white hover:bg-white/20 backdrop-blur-sm shadow-md font-bold tracking-wider"
                 >
-                  Call: 805-842-2947
+                  Call: {OFFICIAL_PHONE_DISPLAY}
                 </LinkButton>
               ) : null}
             </div>

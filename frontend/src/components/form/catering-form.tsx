@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 
 import { submitCatering } from '@/actions/submit-catering';
 import { Heading } from '@/components/primitives/heading';
+import { OFFICIAL_PHONE_DISPLAY, OFFICIAL_PHONE_HREF } from '@/lib/site-contact';
 
 export function CateringForm(): ReactNode {
   const [result, formAction, isPending] = useActionState(submitCatering, null);
@@ -24,8 +25,8 @@ export function CateringForm(): ReactNode {
         </p>
         <p className="text-caption text-ink-muted">
           Need immediate assistance? Call our catering team directly at{' '}
-          <a href="tel:+18058422947" className="text-brand-primary font-bold hover:underline">
-            805-842-2947
+          <a href={OFFICIAL_PHONE_HREF} className="text-brand-primary font-bold hover:underline">
+            {OFFICIAL_PHONE_DISPLAY}
           </a>.
         </p>
       </div>

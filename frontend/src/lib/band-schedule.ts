@@ -77,7 +77,7 @@ export const BAND_PROFILES: Record<BandKey, BandProfile> = {
       pillBg: 'bg-orange-500/20 text-orange-300 border-orange-500/40',
       pillText: 'text-orange-300',
     },
-    totalShows: 4,
+    totalShows: 3,
   },
   'captain-kori': {
     id: 'captain-kori',
@@ -388,41 +388,21 @@ const RAW_SCHEDULED_BANDS: EventItem[] = [
   // ── DECEMBER 2026 ────────────────────────────────────────────────────────────
   {
     id: 9111,
-    slug: 'todd-hines-band-dec-04',
-    title: 'Live Music: Todd Hines Band',
-    performerName: 'Todd Hines Band',
+    slug: 'zaremba-dec-04',
+    title: 'Live Music: Zaremba',
+    performerName: 'Zaremba',
     summary:
-      'Kick off December with high-octane country rock, blues, and heated fire pit dining.',
+      'Kick off December with resident favorite Zaremba playing classic rock anthems, pop hits, and warm patio hospitality.',
     descriptionHtml:
-      '<p>December kicks off with the Todd Hines Band playing driving country rock and Southern anthems. Stay warm by our outdoor fire pits with craft beer and barbecue.</p>',
+      '<p>Come in out of the cold this Friday and warm up with great slow-smoked BBQ, craft brews, and live music by Zaremba on the heated fairway patio stage.</p>',
     startDateTime: '2026-12-04T18:00:00-08:00',
     endDateTime: '2026-12-04T21:00:00-08:00',
     eventType: 'live_music',
     isTicketed: false,
     isRecurringInstance: true,
     seo: {
-      title: 'Todd Hines Band Live in December | Grill on the Green',
-      description: 'High-energy country rock live on the heated fairway patio stage.',
-      noindex: false,
-    },
-  },
-  {
-    id: 9112,
-    slug: 'zaremba-dec-05',
-    title: 'Live Music: Zaremba',
-    performerName: 'Zaremba',
-    summary:
-      'Saturday night live concert with Zaremba. Enjoy 16 craft beers and slow-smoked Texas BBQ.',
-    descriptionHtml:
-      '<p>Saturday night live concert with Zaremba. Rock singalongs, dance grooves, and warm fire pit seating on the 18th hole patio.</p>',
-    startDateTime: '2026-12-05T18:00:00-08:00',
-    endDateTime: '2026-12-05T21:00:00-08:00',
-    eventType: 'live_music',
-    isTicketed: false,
-    isRecurringInstance: true,
-    seo: {
-      title: 'Zaremba Live Concert | Grill on the Green',
-      description: 'Saturday night live music with Zaremba on the patio.',
+      title: 'Zaremba Live in December | Grill on the Green',
+      description: 'Resident favorite Zaremba live on the heated fairway patio stage Friday night, Dec 4.',
       noindex: false,
     },
   },

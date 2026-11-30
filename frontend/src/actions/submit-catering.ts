@@ -1,5 +1,7 @@
 'use server';
 
+import { OFFICIAL_EMAIL, OFFICIAL_PHONE_DISPLAY } from '@/lib/site-contact';
+
 const MIN_SUBMIT_MS = 2500;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^[\d+\-()\s]+$/;
@@ -11,7 +13,7 @@ export interface CateringFormResult {
 }
 
 const CATERING_FALLBACK =
-  'We could not submit your request online. Please call our catering team directly at 805-842-2947.';
+  `We could not submit your request online. Please call our catering team directly at ${OFFICIAL_PHONE_DISPLAY}.`;
 
 function readString(formData: FormData, key: string): string {
   const value = formData.get(key);
@@ -108,7 +110,7 @@ export async function submitCatering(
 
   // 2. Fallback to Resend if configured
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_FORM_TO || 'bbq101catering@yahoo.com';
+  const to = process.env.CONTACT_FORM_TO || OFFICIAL_EMAIL;
   const from = process.env.CONTACT_FORM_FROM;
 
   if (apiKey && to && from) {

@@ -370,7 +370,7 @@ function gotg_register_location_meta() {
 		array(
 			'type'              => 'string',
 			'single'            => true,
-			'default'           => '805-842-2947',
+			'default'           => '805-750-2042',
 			'show_in_rest'      => false,
 			'sanitize_callback' => 'sanitize_text_field',
 			'auth_callback'     => 'gotg_meta_auth_callback',

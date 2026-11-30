@@ -1,5 +1,12 @@
 import 'server-only';
 
+import {
+  OFFICIAL_DIRECTIONS_URL,
+  OFFICIAL_EMAIL,
+  OFFICIAL_PHONE_DISPLAY,
+  OFFICIAL_PHONE_HREF,
+  sanitizeContactPayload,
+} from '@/lib/site-contact';
 import type {
   AboutResponse,
   ApiError,
@@ -16,7 +23,11 @@ import type {
  * assigns it (04-API-CONTRACT.md §1.1). Server-only by construction.
  */
 
-const WP_API_BASE = process.env.WP_API_BASE_URL || 'https://grills.launchpreview.live';
+const ENV_WP_BASE = process.env.WP_API_BASE_URL;
+const WP_API_BASE =
+  ENV_WP_BASE !== undefined && ENV_WP_BASE !== ''
+    ? ENV_WP_BASE
+    : 'https://grills.launchpreview.live';
 const FALLBACK_WP_API_BASE = 'https://grills.launchpreview.live';
 
 interface EndpointConfig {
@@ -125,27 +136,41 @@ async function fetchEndpoint<T>({
       );
     }
 
-    const data: T = await response.json();
+    const rawData: unknown = await response.json();
+    const data = sanitizeContactPayload(rawData) as T;
 
-    // Ensure official email and Google Maps directions URL are always applied
+    // Ensure official contact phone, email, and Google Maps directions URL are always applied
     if (data && typeof data === 'object' && '_global' in data) {
       const globalHolder = data as {
         _global?: {
           location?: {
+            phone?: string;
+            phoneHref?: string;
             email?: string;
             directionsUrl?: string;
+          };
+          navigation?: {
+            headerCta?: {
+              label?: string;
+              href?: string;
+            };
           };
         };
       };
       if (globalHolder._global?.location) {
-        globalHolder._global.location.email = 'bbq101catering@yahoo.com';
+        globalHolder._global.location.phone = OFFICIAL_PHONE_DISPLAY;
+        globalHolder._global.location.phoneHref = OFFICIAL_PHONE_HREF;
+        globalHolder._global.location.email = OFFICIAL_EMAIL;
         if (
           !globalHolder._global.location.directionsUrl ||
           globalHolder._global.location.directionsUrl.includes('cid=0000000000000000000')
         ) {
-          globalHolder._global.location.directionsUrl =
-            'https://www.google.com/maps/dir/?api=1&destination=Grill+on+the+Green,+5031+Alamo+St,+Simi+Valley,+CA+93063';
+          globalHolder._global.location.directionsUrl = OFFICIAL_DIRECTIONS_URL;
         }
+      }
+      if (globalHolder._global?.navigation?.headerCta) {
+        globalHolder._global.navigation.headerCta.label = `Call ${OFFICIAL_PHONE_DISPLAY}`;
+        globalHolder._global.navigation.headerCta.href = OFFICIAL_PHONE_HREF;
       }
     }
 
@@ -216,8 +241,8 @@ export async function getCatering(): Promise<CateringResponse> {
             isExternal: false,
           },
           secondaryCta: {
-            label: 'Call Catering Team',
-            href: 'tel:8058422947',
+            label: `Call ${OFFICIAL_PHONE_DISPLAY}`,
+            href: OFFICIAL_PHONE_HREF,
             isExternal: true,
           },
           videoUrl: '/media/hero-broll.mp4',

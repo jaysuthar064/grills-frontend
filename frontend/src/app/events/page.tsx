@@ -10,6 +10,7 @@ import { Container } from '@/components/layout/container';
 import { PageShell } from '@/components/layout/page-shell';
 import { AnimatedReveal } from '@/components/primitives/animated-reveal';
 import { Heading } from '@/components/primitives/heading';
+import { Icon } from '@/components/primitives/icons/icon';
 import { LinkButton } from '@/components/primitives/link-button';
 import { JsonLd } from '@/components/seo/json-ld';
 import { getEvents } from '@/lib/api';
@@ -17,6 +18,13 @@ import { getBandProfileForEvent, SCHEDULED_BANDS } from '@/lib/band-schedule';
 import { eventsJsonLd } from '@/lib/json-ld';
 import { getWpUploadUrl } from '@/lib/media';
 import { buildMetadata } from '@/lib/seo';
+import {
+  buildBookingMailtoHref,
+  COORDINATOR_NAME,
+  OFFICIAL_EMAIL,
+  OFFICIAL_PHONE_DISPLAY,
+  OFFICIAL_PHONE_HREF,
+} from '@/lib/site-contact';
 import type { EventItem } from '@/types/api';
 
 export const revalidate = 60;
@@ -109,40 +117,45 @@ export default async function EventsPage(): Promise<ReactNode> {
               </p>
               {/* Booking Coordinator Contact Card */}
               <div className="w-full max-w-lg rounded-2xl bg-surface-raised border border-border/80 p-5 my-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-left shadow-xs">
-                <div>
+                <div className="min-w-0">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-brand-primary block">
                     Music &amp; Performance Booking Coordinator
                   </span>
                   <span className="font-display font-bold text-ink text-h4 block mt-0.5">
-                    Emily Leonard
+                    {COORDINATOR_NAME}
                   </span>
                   <a
-                    href="mailto:bbq101catering@yahoo.com?subject=Live%20Music%20Booking%20Inquiry%20-%20Grill%20on%20the%20Green"
-                    className="text-body-sm font-semibold text-brand-primary hover:underline inline-flex items-center gap-1.5 mt-1"
+                    href={buildBookingMailtoHref()}
+                    className="text-body-sm font-semibold text-brand-primary hover:underline inline-flex items-center gap-1.5 mt-1 break-all"
                   >
-                    <span>✉</span>
-                    <span>bbq101catering@yahoo.com</span>
+                    <span className="shrink-0">
+                      <Icon name="mail" size={16} />
+                    </span>
+                    <span>{OFFICIAL_EMAIL}</span>
                   </a>
                 </div>
                 <div className="shrink-0">
                   <a
-                    href="tel:8058422947"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-border bg-surface text-ink text-body-sm font-bold hover:border-brand-primary hover:text-brand-primary transition-all hover:scale-[1.02]"
+                    href={OFFICIAL_PHONE_HREF}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-border bg-surface text-ink text-body-sm font-bold hover:border-brand-primary hover:text-brand-primary transition-all hover:scale-[1.02] cursor-pointer whitespace-nowrap"
                   >
-                    <span>📞</span>
-                    <span>805-842-2947</span>
+                    <span className="text-brand-primary shrink-0">
+                      <Icon name="phone" size={16} />
+                    </span>
+                    <span>{OFFICIAL_PHONE_DISPLAY}</span>
                   </a>
                 </div>
               </div>
 
-              <div className="flex flex-wrap justify-center gap-3 pt-2">
+              <div className="flex flex-wrap justify-center gap-3 pt-2 w-full">
                 <LinkButton
-                  href="mailto:bbq101catering@yahoo.com?subject=Live%20Music%20Booking%20Inquiry%20-%20Grill%20on%20the%20Green"
+                  href={buildBookingMailtoHref()}
                   variant="primary"
                   size="md"
                   isExternal
+                  className="max-w-full whitespace-normal text-center leading-snug sm:whitespace-nowrap"
                 >
-                  Email Emily: bbq101catering@yahoo.com
+                  Email Mark: {OFFICIAL_EMAIL}
                 </LinkButton>
                 <LinkButton href="/contact#booking-form" variant="secondary" size="md">
                   Send Booking Message

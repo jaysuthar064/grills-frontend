@@ -238,8 +238,8 @@ function gotg_shape_location( WP_Post $post ) {
 	}
 
 	// Always ensure public email is the official catering/info address
-	if ( empty( $location['email'] ) || false !== strpos( $location['email'], '.test' ) ) {
-		$location['email'] = 'bbq101catering@yahoo.com';
+	if ( empty( $location['email'] ) || false !== strpos( $location['email'], '.test' ) || false !== strpos( $location['email'], 'bbq101catering' ) ) {
+		$location['email'] = 'Mleonard@lee-re.com';
 	}
 
 	return $location;

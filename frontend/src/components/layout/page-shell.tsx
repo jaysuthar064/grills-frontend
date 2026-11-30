@@ -10,6 +10,12 @@ import { SiteFooter } from '@/components/navigation/site-footer';
 import { SiteHeader } from '@/components/navigation/site-header';
 import { SkipLink } from '@/components/navigation/skip-link';
 import { LinkButton } from '@/components/primitives/link-button';
+import {
+  OFFICIAL_DIRECTIONS_URL,
+  OFFICIAL_EMAIL,
+  OFFICIAL_PHONE_DISPLAY,
+  OFFICIAL_PHONE_HREF,
+} from '@/lib/site-contact';
 import type { GlobalData } from '@/types/api';
 
 /*
@@ -40,15 +46,26 @@ export function PageShell({
   currentPath,
   children,
 }: PageShellProps): ReactNode {
-  // Guarantee official contact/catering email and Google Maps directions across all shell chrome
+  // Guarantee official phone, contact email, and Google Maps directions across all shell chrome
   const sanitizedGlobal: GlobalData = {
     ...global,
+    navigation: {
+      ...global.navigation,
+      headerCta: {
+        ...global.navigation.headerCta,
+        label: `Call ${OFFICIAL_PHONE_DISPLAY}`,
+        href: OFFICIAL_PHONE_HREF,
+        isExternal: true,
+      },
+    },
     location: {
       ...global.location,
-      email: 'bbq101catering@yahoo.com',
+      phone: OFFICIAL_PHONE_DISPLAY,
+      phoneHref: OFFICIAL_PHONE_HREF,
+      email: OFFICIAL_EMAIL,
       directionsUrl:
         !global.location.directionsUrl || global.location.directionsUrl.includes('cid=0000000000000000000')
-          ? 'https://www.google.com/maps/dir/?api=1&destination=Grill+on+the+Green,+5031+Alamo+St,+Simi+Valley,+CA+93063'
+          ? OFFICIAL_DIRECTIONS_URL
           : global.location.directionsUrl,
     },
   };

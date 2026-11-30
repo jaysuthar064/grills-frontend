@@ -17,6 +17,13 @@ import { getContact } from '@/lib/api';
 import { contactJsonLd } from '@/lib/json-ld';
 import { getWpUploadUrl } from '@/lib/media';
 import { buildMetadata } from '@/lib/seo';
+import {
+  buildBookingMailtoHref,
+  COORDINATOR_NAME,
+  OFFICIAL_EMAIL,
+  OFFICIAL_PHONE_DISPLAY,
+  OFFICIAL_PHONE_HREF,
+} from '@/lib/site-contact';
 
 export const revalidate = 60;
 
@@ -32,7 +39,9 @@ export default async function ContactPage(): Promise<ReactNode> {
 
   const contactLocation = {
     ...location,
-    email: 'bbq101catering@yahoo.com',
+    phone: OFFICIAL_PHONE_DISPLAY,
+    phoneHref: OFFICIAL_PHONE_HREF,
+    email: OFFICIAL_EMAIL,
   };
 
   const subjects =
@@ -180,25 +189,26 @@ export default async function ContactPage(): Promise<ReactNode> {
                           Music Booking Coordinator
                         </span>
                         <span className="font-bold text-ink text-body">
-                          Emily Leonard
+                          {COORDINATOR_NAME}
                         </span>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                         <LinkButton
-                          href="mailto:bbq101catering@yahoo.com?subject=Live%20Music%20Booking%20Inquiry%20-%20Grill%20on%20the%20Green"
+                          href={buildBookingMailtoHref()}
                           variant="primary"
                           size="md"
                           isExternal
+                          className="max-w-full whitespace-normal text-center leading-snug sm:whitespace-nowrap"
                         >
-                          Email: bbq101catering@yahoo.com
+                          Email: {OFFICIAL_EMAIL}
                         </LinkButton>
                         <LinkButton
-                          href="tel:+18058422947"
+                          href={OFFICIAL_PHONE_HREF}
                           variant="secondary"
                           size="md"
                         >
-                          Call: 805-842-2947
+                          Call: {OFFICIAL_PHONE_DISPLAY}
                         </LinkButton>
                         <LinkButton
                           href="#contact-form-section"
@@ -240,7 +250,7 @@ export default async function ContactPage(): Promise<ReactNode> {
               <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 shadow-sm">
                 <ContactForm
                   subjects={subjects}
-                  recipientLabel="Emily & Team (bbq101catering@yahoo.com)"
+                  recipientLabel={`${COORDINATOR_NAME} & Team (${OFFICIAL_EMAIL})`}
                 />
               </div>
             </div>

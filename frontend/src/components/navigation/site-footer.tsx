@@ -7,6 +7,12 @@ import { SocialLinks } from '@/components/navigation/social-links';
 import { Heading } from '@/components/primitives/heading';
 import { Text } from '@/components/primitives/text';
 import { VisuallyHidden } from '@/components/primitives/visually-hidden';
+import {
+  OFFICIAL_DIRECTIONS_URL,
+  OFFICIAL_EMAIL,
+  OFFICIAL_PHONE_DISPLAY,
+  OFFICIAL_PHONE_HREF,
+} from '@/lib/site-contact';
 import type { GlobalData, HoursDay } from '@/types/api';
 
 /*
@@ -57,8 +63,11 @@ export function SiteFooter({ global }: SiteFooterProps): ReactNode {
   const hoursSummary = uniformHours(hours.regular);
   const directionsUrl =
     !location.directionsUrl || location.directionsUrl.includes('cid=0000000000000000000')
-      ? 'https://www.google.com/maps/dir/?api=1&destination=Grill+on+the+Green,+5031+Alamo+St,+Simi+Valley,+CA+93063'
+      ? OFFICIAL_DIRECTIONS_URL
       : location.directionsUrl;
+  const email = OFFICIAL_EMAIL;
+  const phoneDisplay = OFFICIAL_PHONE_DISPLAY;
+  const phoneHref = OFFICIAL_PHONE_HREF;
 
   return (
     <footer className="bg-surface-inverse text-ink-inverse border-t-2 border-brand-primary">
@@ -117,16 +126,16 @@ export function SiteFooter({ global }: SiteFooterProps): ReactNode {
               {location.city}, {location.state} {location.postalCode}
             </address>
             <a
-              href={location.phoneHref}
+              href={phoneHref}
               className="font-body text-body-sm text-ink-inverse-muted hover:text-ink-inverse transition-colors"
             >
-              {location.phone}
+              {phoneDisplay}
             </a>
             <a
-              href="mailto:bbq101catering@yahoo.com"
+              href={`mailto:${email}`}
               className="font-body text-body-sm text-ink-inverse-muted hover:text-ink-inverse transition-colors"
             >
-              bbq101catering@yahoo.com
+              {email}
             </a>
             {hoursSummary ? (
               <Text tone="inverse-muted" size="body-sm">

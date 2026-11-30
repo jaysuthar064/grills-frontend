@@ -59,7 +59,7 @@ function gotg_render_location_address_box( $post ) {
 		array( 'country', 'gotg_country', __( 'Country', 'gotg' ), true, __( 'Two-letter ISO country code.', 'gotg' ), '2' ),
 		array( 'latitude', 'gotg_latitude', __( 'Latitude', 'gotg' ), true, __( 'Decimal latitude, −90 to 90. Copy from Google Maps.', 'gotg' ), '' ),
 		array( 'longitude', 'gotg_longitude', __( 'Longitude', 'gotg' ), true, __( 'Decimal longitude, −180 to 180.', 'gotg' ), '' ),
-		array( 'phone', 'gotg_phone', __( 'Phone', 'gotg' ), true, __( 'Format as 805-842-2947.', 'gotg' ), '' ),
+		array( 'phone', 'gotg_phone', __( 'Phone', 'gotg' ), true, __( 'Format as 805-750-2042.', 'gotg' ), '' ),
 		array( 'email', 'gotg_email', __( 'Email', 'gotg' ), false, __( 'Public enquiry address.', 'gotg' ), '' ),
 		array( 'directions_url', 'gotg_directions_url', __( 'Directions URL', 'gotg' ), true, __( 'Google Maps link for the “Get Directions” button.', 'gotg' ), '' ),
 	);
@@ -370,7 +370,7 @@ function gotg_validate_location_address_input( array $input, array &$errors ) {
 
 	$phone = gotg_posted_string( $input, 'gotg_phone' );
 	if ( 1 !== preg_match( '/^\d{3}-\d{3}-\d{4}$/', $phone ) ) {
-		$errors['phone'] = __( 'Enter a phone number as 805-842-2947.', 'gotg' );
+		$errors['phone'] = __( 'Enter a phone number as 805-750-2042.', 'gotg' );
 	} else {
 		$values['_gotg_phone'] = $phone;
 	}
